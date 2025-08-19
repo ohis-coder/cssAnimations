@@ -1,0 +1,112 @@
+html {
+  box-sizing: border-box;
+  /*background-color: rgb(66, 64, 64);*/
+}
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+h2{
+    color: rgb(12, 13, 13);
+}
+.card {
+    /* ... parent card styles ... */
+    background-color: aqua;
+    position: relative; /* CRUCIAL: Makes .card the positioning context for its ::after child */
+    overflow: visible; /* Ensure reflection is not clipped if it extends outside */
+    margin-bottom: 50px; /* Make space below the card for the reflection */
+    display: inline-block;
+    padding: 80px;
+    border: 1px solid #9edff1;
+    border-radius: 8px;
+    margin-right: 30px;
+    margin-left: 30px;
+    transition: transform 0.6s ease;
+    perspective: 1000%;
+    transform-style: preserve-3d;
+}
+
+.card:hover{
+    /*transform: scale(1.2);*/
+    /*transform: rotate(90deg);*/
+    transform: translateY(100px) rotatex(180deg) scale(0.2);
+}
+
+
+
+
+.card::after {
+    content: ''; /* 1. MANDATORY: The 'soul' of the pseudo-element */
+    
+    position: absolute; /* 2. Positioning: Take it out of normal flow */
+    top: 100%;           /* 3. Positioning: Place it directly below the card */
+    left: 0;             /* 4. Positioning: Align it to the left edge of the card */
+    
+    width: 100%;         /* 5. Sizing: Make it the same width as the card */
+    height: 8px;        /* 6. Sizing: Define the vertical extent of the reflection */
+    margin-top: 50px;
+    
+    transform: scaleY(-1) skewX(10deg); /* 7. Transformation: The core of the reflection - flip it vertically */
+    transform-origin: top left; /* 8. Transformation: Ensure it flips from its top edge */
+    
+    /* Visual Appearance - These are the "reflection" effects */
+    /* background: linear-gradient(to top, rgba(175, 238, 238, 0.7), transparent); 9. Background: Create the faded look */
+    background: linear-gradient(
+        to bottom, 
+        rgba(0, 255, 255, 0.6) 0%,      /* Start with a semi-transparent version of the card's color (aqua) */
+        rgba(66, 64, 64, 0.9) 70%,      /* Transition to the page's background color (dark gray), slightly transparent */
+        transparent 100%                /* End fully transparent */
+    );
+    
+    opacity: 0.8; /* 10. Transparency: Control how strong the reflection is */
+    filter: blur(10px); /* 11. Optional Effect: Add a slight blur for realism */
+
+    pointer-events: none; /* 12. Interaction: Make it non-interactive */
+    z-index: -1;         /* 13. Stacking: Ensure it's behind the actual card */
+}
+
+/* Container for the whole card */
+.card-container {
+    width: 300px;
+    height: 400px;
+    margin: 50px auto;
+    perspective: 1000px; /* This gives the card a 3D perspective effect */
+    position: relative; /* Needed to position the front and back absolutely */
+    
+    /* We'll transition the transform property of the inner card */
+    transition: transform 0.6s;
+    transform-style: preserve-3d; /* Crucial: Tells the browser to render children in a 3D space */
+}
+
+/* Base styles for the front and back of the card */
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: lightblue;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #333;
+
+    /* CRUCIAL: Hides the element's back side when it's rotated away from the viewer */
+    backface-visibility: hidden;
+}
+
+/* Style for the back of the card */
+.card-back {
+    background-color: #333;
+    color: white;
+    /* CRUCIAL: We rotate the back 180 degrees initially so it's facing away */
+    transform: rotateY(180deg);
+}
+
+/* This is the magic for the hover effect! */
+/* When the mouse is over the container, we rotate the whole card */
+.card-container:hover {
+    transform: rotateY(180deg);
+}
